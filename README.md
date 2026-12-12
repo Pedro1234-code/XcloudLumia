@@ -33,7 +33,7 @@ The interface follows the system language by default. It includes English, Brazi
 
 The package declares Windows build **15035** as its minimum. The project uses **14393** for SDK and XAML compatibility. See the [build notes](DOCUMENTATION.md#build-and-packaging) before changing either value.
 
-A prepared local WebRTC checkout enables the patched DLL on both architectures. Without it, ARM can use the bundled DLL and x64 uses the NuGet player. See [how the build selects a DLL](NativeVideo/README.md#which-binary-is-used).
+The repository includes precompiled, patched WebRTC DLLs for [ARM](NativeVideo/WebRTC/ARM/) and [x64](NativeVideo/WebRTC/x64/). A fresh clone uses the matching DLL for Debug and Release. Restore NuGet packages for the WinMD metadata. Visual Studio builds the native renderer alongside the app. See [how the build selects a DLL](NativeVideo/README.md#which-binary-is-used).
 
 ## Device testing
 

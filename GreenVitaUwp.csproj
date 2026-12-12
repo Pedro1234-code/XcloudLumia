@@ -188,9 +188,8 @@
     <DisableFastUpToDateCheck Condition="'$(_BuildLocalWebRtc)' == 'true'">true</DisableFastUpToDateCheck>
     <GreenVitaPatchedWebRtcDll Condition="'$(_BuildLocalWebRtc)' == 'true'">$(_WebRtcSolutionDir)Build\Output\Org.WebRtc\Release\$(Platform)\Org.WebRtc.dll</GreenVitaPatchedWebRtcDll>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Platform)' == 'ARM' And '$(GreenVitaPatchedWebRtcDll)' == ''">
-    <_LocalWebRtcArm>$(MSBuildProjectDirectory)\NativeVideo\WebRTC\ARM\Org.WebRtc.dll</_LocalWebRtcArm>
-    <GreenVitaPatchedWebRtcDll Condition="Exists('$(_LocalWebRtcArm)')">$(_LocalWebRtcArm)</GreenVitaPatchedWebRtcDll>
+  <PropertyGroup Condition="('$(Platform)' == 'ARM' Or '$(Platform)' == 'x64') And '$(GreenVitaPatchedWebRtcDll)' == ''">
+    <GreenVitaPatchedWebRtcDll>$(MSBuildProjectDirectory)\NativeVideo\WebRTC\$(Platform)\Org.WebRtc.dll</GreenVitaPatchedWebRtcDll>
   </PropertyGroup>
   <PropertyGroup Condition="('$(Platform)' == 'ARM' Or '$(Platform)' == 'x64') And '$(GreenVitaPatchedWebRtcDll)' != ''">
     <DefineConstants>$(DefineConstants);GREENVITA_NATIVE_VIDEO</DefineConstants>

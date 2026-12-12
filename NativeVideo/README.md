@@ -8,7 +8,16 @@ The C# project retains the WinMD from [WebRTC 1.71.0.9](https://www.nuget.org/pa
 
 1. An explicit `GreenVitaPatchedWebRtcDll` property points to a compatible, architecture-matched `Org.WebRtc.dll`.
 2. A prepared local SDK supplies the wrapper project and the static library for the selected architecture. MSBuild builds the wrapper and uses its output.
-3. ARM falls back to `NativeVideo\WebRTC\ARM\Org.WebRtc.dll` if present. Otherwise the app uses the NuGet runtime. On x64 the NuGet runtime is the default when neither of the first two choices is available.
+3. A fresh clone uses the precompiled Release binary at `NativeVideo\WebRTC\<platform>\Org.WebRtc.dll` for Debug and Release. MSBuild removes the NuGet runtime from the copy list and reports an error if the selected binary is missing.
+
+### Bundled binaries
+
+| Target | SHA-256 |
+| --- | --- |
+| [ARM](WebRTC/ARM/Org.WebRtc.dll) | `E7B204134C42E183D9BE8D60EF387F024EB8FC20F2C8E01B25B04F5640084312` |
+| [x64](WebRTC/x64/Org.WebRtc.dll) | `9D52F1FA3B127F25D0F88AF7AC465EF1453FE594D1BD3F326A78985F3AE71FA9` |
+
+From the project directory, run `Get-FileHash NativeVideo\WebRTC\*\Org.WebRtc.dll` in PowerShell to verify the copies. Compare with the DLL in `bin\<platform>\<configuration>` when using the bundled runtime. Locally rebuilt binaries can have different hashes.
 
 With a patched DLL, MSBuild defines `GREENVITA_NATIVE_VIDEO` and builds [NativeVideo.vcxproj](NativeVideo.vcxproj). The renderer output is `NativeVideo\bin\<platform>\<configuration>\GreenVitaNativeVideo.dll`. Both native DLLs must reach the app output directory.
 
@@ -46,7 +55,7 @@ The prepared checkout includes additional compiler compatibility adjustments and
 
 2. For a clean `xplatform\webrtc-apis` checkout, apply [WebRtcM71Audio.patch](WebRtcM71Audio.patch) and [WebRtcM71Rtt.patch](WebRtcM71Rtt.patch) there. The audio patch connects the capture and playback flags to the appropriate WASAPI endpoints and selects the default game media output. The RTT patch converts ICE times from seconds to milliseconds before rounding and checks that the current sample exists.
 3. Build the UWP WebRTC core with GN and Ninja for the target CPU in Release mode. Stage its `webrtc.lib` at the static library input path above. The Visual Studio app build starts at the wrapper stage.
-4. Build the app in Visual Studio. Check that the wrapper exports `GreenVitaWebRtcNativeVideoVersion` returning 2 and that the renderer exports `GreenVitaVideoTrySubmitRtp`. When refreshing the bundled ARM fallback, copy the verified ARM wrapper output to `NativeVideo\WebRTC\ARM\Org.WebRtc.dll`.
+4. Build the app in Visual Studio. Check that the wrapper exports `GreenVitaWebRtcNativeVideoVersion` returning 2 and that the renderer exports `GreenVitaVideoTrySubmitRtp`. To refresh a bundled binary, copy the verified wrapper to `NativeVideo\WebRTC\<platform>\Org.WebRtc.dll` and update its SHA-256 above.
 
 ## Playback and recovery
 

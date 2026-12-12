@@ -77,7 +77,7 @@ Local input excludes the time before polling, network delivery, server processin
 
 The app references Microsoft.NETCore.UniversalWindowsPlatform 6.2.14 and WebRTC 1.71.0.9. The .NET Native build uses [Normalize-IlcImportLibrary.ps1](Normalize-IlcImportLibrary.ps1) to prepare local SDK import libraries for the compiler. Keep the architecture-specific intermediate directories separate. The project builds individual architecture packages by default.
 
-For a custom WebRTC build, follow the [native build reference](NativeVideo/README.md). The local SDK checkout lives outside the app repository. A fresh checkout can therefore select a different video path from a development machine with the prepared SDK.
+The build replaces the NuGet runtime DLL with the patched `Org.WebRtc.dll` for the target architecture. Both bundled binaries include the H.264 renderer hook, WASAPI changes and ICE RTT correction. The standard player remains available if native video initialization fails. For custom builds and binary verification, see the [native build reference](NativeVideo/README.md).
 
 ## Troubleshooting
 

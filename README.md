@@ -1,6 +1,8 @@
-# GreenVita UWP
+# XcloudLumia
 
-GreenVita UWP is an unofficial Xbox Cloud Gaming client for Windows 10 Mobile and x64 Windows PCs. It uses C# and XAML for the interface, WebRTC for streaming, and an optional C++ renderer for hardware-accelerated H.264 playback.
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/48320279-dda0-43c0-9591-93d55841c3e7" />
+
+XcloudLumia (initially GreenVita UWP) is an unofficial Xbox Cloud Gaming client for Windows 10 Mobile and x64 Windows PCs. It uses C# and XAML for the interface, WebRTC for streaming, and an optional C++ renderer for hardware-accelerated H.264 playback. Tested on a Lumia 640 XL (Wi-Fi and LTE, both with great results), Lumia 950 XL, Desktop and Xbox Series S
 
 [Technical guide](DOCUMENTATION.md) · [Native video and WebRTC builds](NativeVideo/README.md) · [License](LICENSE)
 

@@ -1,0 +1,331 @@
+<Page
+    x:Class="GreenVitaUwp.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GreenVitaUwp"
+    RequestedTheme="Dark" Background="#101312" KeyDown="Page_KeyDown">
+    <Page.Resources>
+        <local:CatalogCoverConverter x:Key="CoverImage" />
+        <SolidColorBrush x:Key="PrimaryText" Color="#F3F6F2" />
+        <SolidColorBrush x:Key="SecondaryText" Color="#ABB7AC" />
+        <SolidColorBrush x:Key="Lime" Color="#B3F27C" />
+        <Style x:Key="ToolbarButton" TargetType="Button">
+            <Setter Property="Background" Value="#232B25" />
+            <Setter Property="Foreground" Value="#F3F6F2" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Padding" Value="12,6" />
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Lime}" />
+            <Setter Property="Foreground" Value="#111D12" />
+            <Setter Property="MinHeight" Value="46" />
+            <Setter Property="MinWidth" Value="140" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid x:Name="CatalogTopBar" MaxWidth="1448" Margin="16,10,16,8">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border BorderBrush="{StaticResource Lime}" BorderThickness="1" Width="30" Height="30" CornerRadius="7">
+                    <TextBlock Text="G" Foreground="{StaticResource Lime}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="Xbox Cloud Gaming" Margin="9,0,0,0" FontSize="20" FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryText}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Uid="UiSearch" x:Name="SearchButton" Style="{StaticResource ToolbarButton}" Click="Search_Click" IsEnabled="False"
+                       >
+                    <FontIcon Glyph="&#xE721;" FontSize="16" />
+                </Button>
+                <Button x:Uid="UiSettings" x:Name="SettingsButton" Style="{StaticResource ToolbarButton}" Click="Settings_Click"
+                        Margin="6,0,0,0">
+                    <FontIcon Glyph="&#xE713;" FontSize="16" />
+                </Button>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="1" MaxWidth="1448" Margin="16,0,16,0">
+            <StackPanel x:Name="CatalogSettingsHost">
+            <ScrollViewer x:Name="SettingsPanel" Visibility="Collapsed" Margin="0,0,0,12"
+                          MaxHeight="260" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock x:Uid="UiAppLanguage" Foreground="White" />
+                <ComboBox x:Name="AppLanguageBox" SelectedIndex="0" SelectionChanged="AppLanguage_SelectionChanged">
+                    <ComboBoxItem x:Uid="UiSystemLanguage" Tag="" />
+                    <ComboBoxItem Content="Deutsch" Tag="de-DE" />
+                    <ComboBoxItem Content="English" Tag="en-US" />
+                    <ComboBoxItem Content="Español" Tag="es-ES" />
+                    <ComboBoxItem Content="Français" Tag="fr-FR" />
+                    <ComboBoxItem Content="Português" Tag="pt-BR" />
+                </ComboBox>
+                <TextBlock x:Uid="UiRestartHint" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                <TextBlock x:Uid="UiGameLanguage" Foreground="White" />
+                <ComboBox x:Name="LocaleBox" SelectedIndex="0" SelectionChanged="Locale_SelectionChanged">
+                    <ComboBoxItem x:Uid="UiSystemLanguageAlt" Tag="" />
+                    <ComboBoxItem Content="English (US)" Tag="en-US" />
+                    <ComboBoxItem Content="English (UK)" Tag="en-GB" />
+                    <ComboBoxItem Content="Português (Brasil)" Tag="pt-BR" />
+                    <ComboBoxItem Content="Português (Portugal)" Tag="pt-PT" />
+                    <ComboBoxItem Content="Español (España)" Tag="es-ES" />
+                    <ComboBoxItem Content="Español (México)" Tag="es-MX" />
+                    <ComboBoxItem Content="Français" Tag="fr-FR" />
+                    <ComboBoxItem Content="Deutsch" Tag="de-DE" />
+                    <ComboBoxItem Content="Italiano" Tag="it-IT" />
+                    <ComboBoxItem Content="日本語" Tag="ja-JP" />
+                    <ComboBoxItem Content="한국어" Tag="ko-KR" />
+                    <ComboBoxItem Content="中文（简体）" Tag="zh-CN" />
+                    <ComboBoxItem Content="中文（繁體）" Tag="zh-TW" />
+                    <ComboBoxItem Content="Русский" Tag="ru-RU" />
+                    <ComboBoxItem Content="Polski" Tag="pl-PL" />
+                    <ComboBoxItem Content="Nederlands" Tag="nl-NL" />
+                    <ComboBoxItem Content="Svenska" Tag="sv-SE" />
+                    <ComboBoxItem Content="Türkçe" Tag="tr-TR" />
+                    <ComboBoxItem Content="العربية" Tag="ar-SA" />
+                </ComboBox>
+                <TextBlock x:Uid="UiRegion" Foreground="White" Margin="0,8,0,0" />
+                <ComboBox x:Name="ServerRegionsBox" SelectedIndex="0" SelectionChanged="ServerRegions_SelectionChanged">
+                    <ComboBoxItem x:Uid="UiAutoRegion" Tag="" />
+                    <ComboBoxItem Content="West US 2" Tag="WestUS2" />
+                    <ComboBoxItem Content="East US" Tag="EastUs" />
+                    <ComboBoxItem Content="West Europe" Tag="WestEurope" />
+                    <ComboBoxItem Content="UK South" Tag="UKSouth" />
+                    <ComboBoxItem Content="UK West" Tag="UKWest" />
+                    <ComboBoxItem Content="Australia East" Tag="AustraliaEast" />
+                    <ComboBoxItem Content="Japan East" Tag="JapanEast" />
+                    <ComboBoxItem Content="Brazil South" Tag="BrazilSouth" />
+                </ComboBox>
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Uid="UiResolution" x:Name="ResolutionBox"
+                              SelectionChanged="VideoSettings_SelectionChanged" Margin="0,0,12,0">
+                        <ComboBoxItem Content="960 × 544" Tag="544p" />
+                        <ComboBoxItem Content="720p" Tag="720p" />
+                        <ComboBoxItem Content="1080p" Tag="1080p" />
+                    </ComboBox>
+                    <ComboBox x:Name="FpsBox" Grid.Column="1" Header="FPS"
+                              SelectionChanged="VideoSettings_SelectionChanged">
+                        <ComboBoxItem Content="30" Tag="30" />
+                        <ComboBoxItem Content="60" Tag="60" />
+                    </ComboBox>
+                </Grid>
+                <TextBlock x:Uid="UiStreamHint" Foreground="#C8D0C8" TextWrapping="Wrap" Margin="0,6,0,0" />
+                <ToggleSwitch x:Uid="UiTouch" x:Name="TouchGamepadSetting" Toggled="TouchGamepadSetting_Toggled"
+                              Margin="0,12,0,0" />
+                <TextBlock x:Uid="UiTouchHint" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="UiMenuTitle" Foreground="{StaticResource PrimaryText}" FontWeight="SemiBold" Margin="0,12,0,4" />
+                <TextBlock x:Uid="UiMenuHint" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" />
+            </StackPanel>
+            </ScrollViewer>
+            </StackPanel>
+            <TextBlock x:Name="CodeText" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Lime}" />
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="{StaticResource SecondaryText}" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock x:Name="ControllerText" TextWrapping="Wrap" Foreground="{StaticResource SecondaryText}" />
+            <TextBox x:Uid="UiSearchHint" x:Name="SearchBox" Visibility="Collapsed" Margin="0,8,0,4"
+                     TextChanged="Search_TextChanged"
+                     />
+        </StackPanel>
+        <Grid x:Name="StreamView" Grid.RowSpan="3" Visibility="Collapsed" Background="Black" SizeChanged="StreamView_SizeChanged">
+            <MediaElement x:Name="PeerVideo" AreTransportControlsEnabled="False" AutoPlay="True" Stretch="Uniform" RealTimePlayback="True"
+                          IsHitTestVisible="False" MediaOpened="PeerVideo_MediaOpened" MediaFailed="PeerVideo_MediaFailed" />
+            <SwapChainPanel x:Name="NativeVideoPanel" Visibility="Collapsed" IsHitTestVisible="False"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Border x:Name="StreamStatsOverlay" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="8" Padding="10,6" Background="#D9101813" BorderBrush="#805D7561" BorderThickness="1"
+                    CornerRadius="6" IsHitTestVisible="False">
+                <TextBlock x:Name="StreamStatsText" FontFamily="Consolas" FontSize="13" TextWrapping="Wrap" Foreground="{StaticResource PrimaryText}" />
+            </Border>
+            <Grid x:Name="StreamTouchLayer" Background="Transparent"
+                    PointerPressed="StreamEdge_PointerPressed" PointerMoved="StreamEdge_PointerMoved"
+                    PointerReleased="StreamEdge_PointerReleased" PointerCanceled="StreamEdge_PointerEnded"
+                    PointerCaptureLost="StreamEdge_PointerEnded">
+                <Border x:Name="StreamMenuTab" Width="40" Height="48" Margin="8,4,0,0" Background="#BF18221C"
+                        BorderBrush="#80B3F27C" BorderThickness="1" CornerRadius="6"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+                    <FontIcon Glyph="&#xE700;" FontSize="17" Foreground="{StaticResource Lime}" />
+                </Border>
+            </Grid>
+            <local:VirtualGamepad x:Name="TouchPadOverlay" Visibility="Collapsed" MaxWidth="940"
+                                  Margin="12,56,12,8" IsTabStop="False" />
+            <Grid x:Name="StreamSidebar" Visibility="Collapsed">
+                <Border Background="#99000000" Tapped="SidebarBackdrop_Tapped" />
+                <Border x:Name="SidebarPane" Width="290" HorizontalAlignment="Left" Background="#18221C"
+                        BorderBrush="#405342" BorderThickness="0,0,1,0" Padding="18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Uid="UiPlaying" x:Name="SidebarHeading" Foreground="{StaticResource PrimaryText}"
+                                   FontWeight="SemiBold" FontSize="23" Margin="0,0,0,16" />
+                        <ScrollViewer x:Name="SidebarActions" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Button x:Uid="UiResume" x:Name="ResumeButton" Click="Resume_Click"
+                                    HorizontalAlignment="Stretch" Style="{StaticResource PrimaryButton}" />
+                            <Button x:Uid="UiOpenSettings" x:Name="StreamSettingsButton" Click="StreamSettings_Click"
+                                    Margin="0,8,0,0" HorizontalAlignment="Stretch" Style="{StaticResource ToolbarButton}" />
+                            <ToggleButton x:Uid="UiStats" x:Name="StreamStatsToggle"
+                                          Checked="StreamStats_Changed" Unchecked="StreamStats_Changed"
+                                          Margin="0,8,0,0" MinHeight="44" HorizontalAlignment="Stretch"
+                                          Background="#232B25" Foreground="{StaticResource PrimaryText}"
+                                          UseSystemFocusVisuals="True" />
+                            <ToggleButton x:Uid="UiTouchMenu" x:Name="TouchPadMenuToggle" Click="TouchPadMenu_Click"
+                                          Margin="0,8,0,0" MinHeight="44" HorizontalAlignment="Stretch"
+                                          Background="#232B25" Foreground="{StaticResource PrimaryText}" UseSystemFocusVisuals="True" />
+                            <Button x:Uid="UiEndStream" x:Name="EndStreamButton" Click="EndStream_Click"
+                                    Margin="0,8,0,0" HorizontalAlignment="Stretch" Style="{StaticResource ToolbarButton}" />
+                        </StackPanel>
+                        </ScrollViewer>
+                        <Grid x:Name="SidebarSettingsView" Grid.Row="1" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Button x:Uid="UiBackMenu" x:Name="SidebarSettingsBack" Click="SidebarSettingsBack_Click"
+                                    HorizontalAlignment="Stretch" Margin="0,0,0,8" Style="{StaticResource ToolbarButton}" />
+                            <Grid x:Name="SidebarSettingsHost" Grid.Row="1" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+        <Grid x:Name="CatalogView" Grid.Row="2" MaxWidth="1448" Margin="16,0,16,10">
+            <GridView x:Name="GamesList" SelectionMode="None" IsItemClickEnabled="True" Visibility="Collapsed"
+                      ItemClick="GamesList_ItemClick" SizeChanged="GamesList_SizeChanged" Loaded="GamesList_Loaded"
+                      ContainerContentChanging="GamesList_ContainerContentChanging"
+                      ScrollViewer.VerticalScrollMode="Enabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <GridView.Header>
+                    <StackPanel>
+                        <StackPanel x:Name="RecentGamesSection" Visibility="Collapsed" Margin="0,8,0,4">
+                            <TextBlock x:Uid="UiRecents" FontSize="22" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryText}" Margin="0,0,0,6" />
+                            <ListView x:Name="RecentGamesList" SelectionMode="None" IsItemClickEnabled="True"
+                                      ItemClick="GamesList_ItemClick" ScrollViewer.HorizontalScrollMode="Enabled"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollMode="Disabled" ScrollViewer.IsVerticalScrollChainingEnabled="True"
+                                      ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                <ListView.ItemsPanel>
+                                    <ItemsPanelTemplate><ItemsStackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                </ListView.ItemsPanel>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="148" Height="84" Background="#29382B">
+                                            <Image Source="{Binding BannerUri, Converter={StaticResource CoverImage}, ConverterParameter=Banner}" Stretch="UniformToFill" />
+                                            <Border VerticalAlignment="Bottom" Padding="6,3" Background="#CE15201A">
+                                                <TextBlock Text="{Binding Title}" MaxLines="1" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{StaticResource PrimaryText}" />
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                        <StackPanel Margin="0,8,0,12">
+                            <TextBlock x:Uid="UiCloud" x:Name="CatalogHeading" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource PrimaryText}" />
+                            <TextBlock x:Name="CatalogCount" Foreground="{StaticResource SecondaryText}" />
+                        </StackPanel>
+                    </StackPanel>
+                </GridView.Header>
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal" ItemWidth="132" ItemHeight="226" /></ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem">
+                        <Setter Property="Margin" Value="0,0,8,8" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="UseSystemFocusVisuals" Value="True" />
+                    </Style>
+                </GridView.ItemContainerStyle>
+                <GridView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#202822" BorderBrush="#344037" BorderThickness="1" CornerRadius="8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="53" />
+                                </Grid.RowDefinitions>
+                                <Grid Background="#29382B">
+                                    <FontIcon Glyph="&#xE7FC;" FontSize="28" Foreground="#8CA58E" />
+                                    <Image Stretch="UniformToFill" Source="{Binding CoverUri, Converter={StaticResource CoverImage}}" />
+                                </Grid>
+                                <TextBlock Grid.Row="1" Text="{Binding Title}" Margin="8,4" VerticalAlignment="Center"
+                                           Foreground="#F3F6F2" FontSize="14" FontWeight="SemiBold"
+                                           TextWrapping="WrapWholeWords" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+            <StackPanel x:Name="CatalogPlaceholder" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440" Margin="12">
+                <TextBlock x:Uid="UiLibrary" x:Name="CatalogPlaceholderTitle" FontSize="22" FontWeight="SemiBold"
+                           TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource PrimaryText}" />
+                <TextBlock x:Uid="UiLoginHint" x:Name="CatalogPlaceholderText"
+                           TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource SecondaryText}" Margin="0,6,0,12" />
+                <Button x:Uid="UiSignIn" x:Name="SignInButton" Click="SignIn_Click" HorizontalAlignment="Center" Style="{StaticResource PrimaryButton}" />
+                <Button x:Uid="UiRetry" x:Name="RetryCatalogButton" Click="RetryCatalog_Click" Visibility="Collapsed"
+                        HorizontalAlignment="Center" Style="{StaticResource PrimaryButton}" />
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="GameDetailsView" Grid.Row="2" MaxWidth="1448" Margin="16,0,16,10" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Margin="0,8,0,10">
+                <Button x:Uid="UiBackCatalog" x:Name="BackButton" Style="{StaticResource ToolbarButton}" Click="Back_Click"
+                        XYFocusRight="{Binding ElementName=PlayButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE72B;" FontSize="15" Margin="0,0,7,0" />
+                        <TextBlock x:Uid="UiCatalog" />
+                    </StackPanel>
+                </Button>
+                <Button x:Uid="UiPlay" x:Name="PlayButton" HorizontalAlignment="Right" Click="Play_Click"
+                        XYFocusLeft="{Binding ElementName=BackButton}" Style="{StaticResource PrimaryButton}" />
+            </Grid>
+            <ScrollViewer x:Name="DetailScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid x:Name="GameHero" Height="260">
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#37543B" Offset="0" />
+                                <GradientStop Color="#17231B" Offset="1" />
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <FontIcon Glyph="&#xE7FC;" FontSize="40" Foreground="#9BAD9B" />
+                        <Image x:Name="GameBanner" Stretch="UniformToFill" />
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00101312" Offset="0.18" />
+                                    <GradientStop Color="#D9101312" Offset="0.78" />
+                                    <GradientStop Color="#FF101312" Offset="1" />
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <StackPanel VerticalAlignment="Bottom" Margin="18,0,18,18">
+                            <TextBlock Text="CLOUD GAMING" Foreground="{StaticResource Lime}" FontWeight="SemiBold"
+                                       FontSize="12" CharacterSpacing="120" />
+                            <TextBlock x:Name="GameTitle" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"
+                                       FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource PrimaryText}" />
+                            <TextBlock x:Name="GamePublisher" TextWrapping="Wrap" Foreground="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <Button x:Uid="UiPin" x:Name="PinGameButton" Click="PinGame_Click"
+                            Margin="18,12,18,0" Style="{StaticResource ToolbarButton}" />
+                    <TextBlock x:Name="GameDescription" TextWrapping="Wrap" Margin="18,14,18,24" MaxWidth="760"
+                               HorizontalAlignment="Left" FontSize="16" Foreground="{StaticResource SecondaryText}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

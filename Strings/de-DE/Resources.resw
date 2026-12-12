@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <data xml:space="preserve" name="UiSearch.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name">
+    <value>Spiele suchen</value>
+  </data>
+  <data xml:space="preserve" name="UiSearch.[using:Windows.UI.Xaml.Controls]ToolTipService.ToolTip">
+    <value>Spiele suchen</value>
+  </data>
+  <data xml:space="preserve" name="UiSettings.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name">
+    <value>Einstellungen</value>
+  </data>
+  <data xml:space="preserve" name="UiSettings.[using:Windows.UI.Xaml.Controls]ToolTipService.ToolTip">
+    <value>Einstellungen</value>
+  </data>
+  <data xml:space="preserve" name="UiAppLanguage.Text">
+    <value>App-Sprache</value>
+  </data>
+  <data xml:space="preserve" name="UiSystemLanguage.Content">
+    <value>Systemsprache</value>
+  </data>
+  <data xml:space="preserve" name="UiRestartHint.Text">
+    <value>Starte die App neu, um die Sprache zu ändern.</value>
+  </data>
+  <data xml:space="preserve" name="UiGameLanguage.Text">
+    <value>Spielsprache</value>
+  </data>
+  <data xml:space="preserve" name="UiSystemLanguageAlt.Content">
+    <value>Systemsprache</value>
+  </data>
+  <data xml:space="preserve" name="UiRegion.Text">
+    <value>Serverregion</value>
+  </data>
+  <data xml:space="preserve" name="UiAutoRegion.Content">
+    <value>Automatisch</value>
+  </data>
+  <data xml:space="preserve" name="UiResolution.Header">
+    <value>Auflösung</value>
+  </data>
+  <data xml:space="preserve" name="UiStreamHint.Text">
+    <value>Gilt ab der nächsten Sitzung. Auflösung und FPS können variieren.</value>
+  </data>
+  <data xml:space="preserve" name="UiTouch.Header">
+    <value>Virtueller Controller</value>
+  </data>
+  <data xml:space="preserve" name="UiTouch.OnContent">
+    <value>Aktiviert</value>
+  </data>
+  <data xml:space="preserve" name="UiTouch.OffContent">
+    <value>Deaktiviert</value>
+  </data>
+  <data xml:space="preserve" name="UiTouchHint.Text">
+    <value>Zeigt die Touch-Steuerung an, wenn kein Controller verbunden ist. Du kannst sie im Spielmenü ausblenden.</value>
+  </data>
+  <data xml:space="preserve" name="UiMenuTitle.Text">
+    <value>Spielmenü</value>
+  </data>
+  <data xml:space="preserve" name="UiMenuHint.Text">
+    <value>Tippe auf die linke Lasche oder wische von dort nach rechts. Halte am Controller die Menütaste (≡) 3,5 Sekunden gedrückt.</value>
+  </data>
+  <data xml:space="preserve" name="UiSearchHint.PlaceholderText">
+    <value>Nach Spieltitel suchen</value>
+  </data>
+  <data xml:space="preserve" name="UiSearchHint.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name">
+    <value>Nach Spieltitel suchen</value>
+  </data>
+  <data xml:space="preserve" name="UiPlaying.Text">
+    <value>Im Spiel</value>
+  </data>
+  <data xml:space="preserve" name="UiResume.Content">
+    <value>Weiterspielen</value>
+  </data>
+  <data xml:space="preserve" name="UiOpenSettings.Content">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data xml:space="preserve" name="UiStats.Content">
+    <value>Streaming-Statistik</value>
+  </data>
+  <data xml:space="preserve" name="UiTouchMenu.Content">
+    <value>Virtueller Controller</value>
+  </data>
+  <data xml:space="preserve" name="UiEndStream.Content">
+    <value>Stream beenden</value>
+  </data>
+  <data xml:space="preserve" name="UiBackMenu.Content">
+    <value>Zurück zum Menü</value>
+  </data>
+  <data xml:space="preserve" name="UiRecents.Text">
+    <value>Zuletzt gespielt</value>
+  </data>
+  <data xml:space="preserve" name="UiCloud.Text">
+    <value>Cloud-Spiele</value>
+  </data>
+  <data xml:space="preserve" name="UiLibrary.Text">
+    <value>Deine Spielebibliothek</value>
+  </data>
+  <data xml:space="preserve" name="UiLoginHint.Text">
+    <value>Melde dich mit deinem Xbox-Konto an, um den Katalog zu öffnen.</value>
+  </data>
+  <data xml:space="preserve" name="UiSignIn.Content">
+    <value>Mit Xbox anmelden</value>
+  </data>
+  <data xml:space="preserve" name="UiRetry.Content">
+    <value>Erneut versuchen</value>
+  </data>
+  <data xml:space="preserve" name="UiBackCatalog.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name">
+    <value>Zurück zum Katalog</value>
+  </data>
+  <data xml:space="preserve" name="UiCatalog.Text">
+    <value>Katalog</value>
+  </data>
+  <data xml:space="preserve" name="UiPlay.Content">
+    <value>Spielen</value>
+  </data>
+  <data xml:space="preserve" name="UiPin.Content">
+    <value>An Start anheften</value>
+  </data>
+  <data xml:space="preserve" name="Settings">
+    <value>Einstellungen</value>
+  </data>
+  <data xml:space="preserve" name="Playing">
+    <value>Im Spiel</value>
+  </data>
+  <data xml:space="preserve" name="Cloud">
+    <value>Cloud-Spiele</value>
+  </data>
+  <data xml:space="preserve" name="Library">
+    <value>Deine Spielebibliothek</value>
+  </data>
+  <data xml:space="preserve" name="LoginHint">
+    <value>Melde dich mit deinem Xbox-Konto an, um den Katalog zu öffnen.</value>
+  </data>
+  <data xml:space="preserve" name="Pin">
+    <value>An Start anheften</value>
+  </data>
+  <data xml:space="preserve" name="Checking">
+    <value>Sitzung wird geprüft</value>
+  </data>
+  <data xml:space="preserve" name="CheckingXbox">
+    <value>Xbox-Konto wird geprüft…</value>
+  </data>
+  <data xml:space="preserve" name="CatalogError">
+    <value>Katalog konnte nicht geladen werden.</value>
+  </data>
+  <data xml:space="preserve" name="LoginError">
+    <value>Automatische Anmeldung fehlgeschlagen. Melde dich erneut an.</value>
+  </data>
+  <data xml:space="preserve" name="DeviceCode">
+    <value>Öffne {0} auf einem anderen Gerät und gib den Code ein.</value>
+  </data>
+  <data xml:space="preserve" name="Expired">
+    <value>Code abgelaufen. Melde dich erneut an.</value>
+  </data>
+  <data xml:space="preserve" name="Unavailable">
+    <value>Katalog nicht verfügbar</value>
+  </data>
+  <data xml:space="preserve" name="RetryCatalog">
+    <value>Versuche erneut, die Spiele zu laden.</value>
+  </data>
+  <data xml:space="preserve" name="Loading">
+    <value>Katalog wird geladen</value>
+  </data>
+  <data xml:space="preserve" name="LoadingArt">
+    <value>Spiele und Cover werden geladen…</value>
+  </data>
+  <data xml:space="preserve" name="Results">
+    <value>Suchergebnisse</value>
+  </data>
+  <data xml:space="preserve" name="One">
+    <value>1 Spiel</value>
+  </data>
+  <data xml:space="preserve" name="Many">
+    <value>{0} Spiele</value>
+  </data>
+  <data xml:space="preserve" name="Empty">
+    <value>Keine Spiele gefunden</value>
+  </data>
+  <data xml:space="preserve" name="NoGames">
+    <value>Für dieses Konto sind derzeit keine Spiele verfügbar.</value>
+  </data>
+  <data xml:space="preserve" name="OtherName">
+    <value>Versuche es mit einem anderen Titel.</value>
+  </data>
+  <data xml:space="preserve" name="TileMissing">
+    <value>Das angeheftete Spiel ist für dieses Konto nicht verfügbar.</value>
+  </data>
+  <data xml:space="preserve" name="Pinned">
+    <value>An Start angeheftet</value>
+  </data>
+  <data xml:space="preserve" name="TileArt">
+    <value>Kachelbild wird heruntergeladen…</value>
+  </data>
+  <data xml:space="preserve" name="PinDone">
+    <value>Spiel an Start angeheftet.</value>
+  </data>
+  <data xml:space="preserve" name="PinError">
+    <value>Spiel konnte nicht angeheftet werden.</value>
+  </data>
+  <data xml:space="preserve" name="Starting">
+    <value>{0} wird gestartet…</value>
+  </data>
+  <data xml:space="preserve" name="Preparing">
+    <value>Cloud-Sitzung wird vorbereitet…</value>
+  </data>
+  <data xml:space="preserve" name="Authorizing">
+    <value>Sitzung wird autorisiert…</value>
+  </data>
+  <data xml:space="preserve" name="Connecting">
+    <value>Verbindung zum Spiel wird hergestellt…</value>
+  </data>
+  <data xml:space="preserve" name="Connected">
+    <value>Controller verbunden</value>
+  </data>
+  <data xml:space="preserve" name="ConnectPad">
+    <value>Verbinde einen kompatiblen Controller</value>
+  </data>
+  <data xml:space="preserve" name="NotReady">
+    <value>Sitzung nicht bereit. Starte das Spiel erneut.</value>
+  </data>
+  <data xml:space="preserve" name="Opening">
+    <value>Video wird geöffnet…</value>
+  </data>
+  <data xml:space="preserve" name="Video">
+    <value>Video</value>
+  </data>
+  <data xml:space="preserve" name="Legacy">
+    <value>Alter Player</value>
+  </data>
+  <data xml:space="preserve" name="Direct">
+    <value>direkt</value>
+  </data>
+  <data xml:space="preserve" name="Waiting">
+    <value>warte auf Bild</value>
+  </data>
+  <data xml:space="preserve" name="Offer">
+    <value>WebRTC-Verbindung wird vorbereitet…</value>
+  </data>
+  <data xml:space="preserve" name="Frame">
+    <value>Warte auf das erste Bild…</value>
+  </data>
+  <data xml:space="preserve" name="StopError">
+    <value>Sitzung konnte nicht beendet werden</value>
+  </data>
+  <data xml:space="preserve" name="LocalInput"><value>Lokale Eingabe</value></data>
+  <data xml:space="preserve" name="InputInterval"><value>Intervall</value></data>
+</root>

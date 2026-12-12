@@ -1,0 +1,24 @@
+diff --git a/windows/wrapper/impl_org_webRtc_RTCIceCandidatePairStats.cpp b/windows/wrapper/impl_org_webRtc_RTCIceCandidatePairStats.cpp
+index c4d650f..956d52f 100644
+--- a/windows/wrapper/impl_org_webRtc_RTCIceCandidatePairStats.cpp
++++ b/windows/wrapper/impl_org_webRtc_RTCIceCandidatePairStats.cpp
+@@ -259,7 +259,7 @@ unsigned long long wrapper::impl::org::webRtc::RTCIceCandidatePairStats::get_byt
+ 
+   auto converted = cast();
+   if (!converted.total_round_trip_time.is_defined()) return {};
+-  return ::zsLib::Milliseconds(::zsLib::Milliseconds::rep(*converted.total_round_trip_time));
++  return ::zsLib::Milliseconds(::zsLib::Milliseconds::rep(*converted.total_round_trip_time * 1000.0 + 0.5));
+ }
+ 
+ //------------------------------------------------------------------------------
+@@ -269,8 +269,8 @@ unsigned long long wrapper::impl::org::webRtc::RTCIceCandidatePairStats::get_byt
+   if (!native_) return {};
+ 
+   auto converted = cast();
+-  if (!converted.total_round_trip_time.is_defined()) return {};
+-  return ::zsLib::Milliseconds(::zsLib::Milliseconds::rep(*converted.current_round_trip_time));
++  if (!converted.current_round_trip_time.is_defined()) return {};
++  return ::zsLib::Milliseconds(::zsLib::Milliseconds::rep(*converted.current_round_trip_time * 1000.0 + 0.5));
+ }
+ 
+ //------------------------------------------------------------------------------

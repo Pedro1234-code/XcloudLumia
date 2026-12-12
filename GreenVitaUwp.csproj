@@ -1,0 +1,260 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">ARM</Platform>
+    <ProjectGuid>{8D9445BC-4A34-49E5-8DE2-12DA167616B8}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GreenVitaUwp</RootNamespace>
+    <AssemblyName>GreenVitaUwp</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
+    <!-- SDK 22621 recognizes 14393 for XAML compilation. Deployment starts at 15035 in the manifest. -->
+    <TargetPlatformMinVersion>10.0.14393.0</TargetPlatformMinVersion>
+    <AppxOSMinVersionReplaceManifestVersion>false</AppxOSMinVersionReplaceManifestVersion>
+    <MinimumVisualStudioVersion>15</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <RuntimeIdentifiers>win10-arm;win10-x64;win10-x64-aot</RuntimeIdentifiers>
+    <AppxPackage>true</AppxPackage>
+    <AppxBundle>Never</AppxBundle>
+    <AppxBundleAutoResourcePackageQualifiers>Scale|DXFeatureLevel</AppxBundleAutoResourcePackageQualifiers>
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
+    <UseDotNetNativeToolchain>false</UseDotNetNativeToolchain>
+    <LangVersion>7.3</LangVersion>
+    <PackageCertificateThumbprint>2817415E0DFAC624BDB99EA60E7DE6BDFA1667ED</PackageCertificateThumbprint>
+    <PackageCertificateKeyFile />
+    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+    <AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>True</GenerateTestArtifacts>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
+    <PlatformTarget>ARM</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\ARM\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;ARM</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM'">
+    <PlatformTarget>ARM</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <DefineConstants>TRACE;ARM</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM'">
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;X64</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE;X64</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RuntimeIdentifiers>$(RuntimeIdentifiers);win10-arm-aot</RuntimeIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' And ('$(Platform)' == 'ARM' Or '$(Platform)' == 'x64')">
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainPage.xaml.cs">
+      <DependentUpon>MainPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualGamepad.xaml.cs">
+      <DependentUpon>VirtualGamepad.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="XboxClient.cs" />
+    <Compile Include="XcloudRtcClient.cs" />
+    <Compile Include="NativeVideoSession.cs" />
+    <Compile Include="CatalogCache.cs" />
+    <Compile Include="Ui.cs" />
+    <PRIResource Include="Strings\*\Resources.resw" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="VirtualGamepad.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" />
+    <PackageReference Include="WebRTC" Version="1.71.0.9" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\LargeTile.scale-100.png" />
+    <Content Include="Assets\LargeTile.scale-125.png" />
+    <Content Include="Assets\LargeTile.scale-150.png" />
+    <Content Include="Assets\LargeTile.scale-200.png" />
+    <Content Include="Assets\LargeTile.scale-400.png" />
+    <Content Include="Assets\SmallTile.scale-100.png" />
+    <Content Include="Assets\SmallTile.scale-125.png" />
+    <Content Include="Assets\SmallTile.scale-150.png" />
+    <Content Include="Assets\SmallTile.scale-200.png" />
+    <Content Include="Assets\SmallTile.scale-400.png" />
+    <Content Include="Assets\SplashScreen.scale-100.png" />
+    <Content Include="Assets\SplashScreen.scale-125.png" />
+    <Content Include="Assets\SplashScreen.scale-150.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\SplashScreen.scale-400.png" />
+    <Content Include="Assets\Square150x150Logo.scale-100.png" />
+    <Content Include="Assets\Square150x150Logo.scale-125.png" />
+    <Content Include="Assets\Square150x150Logo.scale-150.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.altform-lightunplated_targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.altform-lightunplated_targetsize-24.png" />
+    <Content Include="Assets\Square44x44Logo.altform-lightunplated_targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.altform-lightunplated_targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.altform-lightunplated_targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-24.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.png" />
+    <Content Include="Assets\Square150x150Logo.png" />
+    <Content Include="Assets\Square44x44Logo.scale-100.png" />
+    <Content Include="Assets\Square44x44Logo.scale-125.png" />
+    <Content Include="Assets\Square44x44Logo.scale-150.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48.png" />
+    <Content Include="Assets\StoreLogo.scale-100.png" />
+    <Content Include="Assets\StoreLogo.scale-125.png" />
+    <Content Include="Assets\StoreLogo.scale-150.png" />
+    <Content Include="Assets\StoreLogo.scale-200.png" />
+    <Content Include="Assets\StoreLogo.scale-400.png" />
+    <Content Include="Assets\Wide310x150Logo.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-100.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-125.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-150.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-400.png" />
+  </ItemGroup>
+  <PropertyGroup>
+    <GreenVitaWebRtcSourceDir Condition="'$(GreenVitaWebRtcSourceDir)' == ''">$(MSBuildProjectDirectory)\..\.rtc-source\webrtc</GreenVitaWebRtcSourceDir>
+    <_WebRtcSolutionDir>$(GreenVitaWebRtcSourceDir)\windows\solutions\</_WebRtcSolutionDir>
+    <_WebRtcProject>$(GreenVitaWebRtcSourceDir)\windows\projects\msvc\Org.WebRtc.Universal\Org.WebRtc.vcxproj</_WebRtcProject>
+    <_WebRtcLibrary>$(GreenVitaWebRtcSourceDir)\xplatform\webrtc\OUTPUT\webrtc\winuwp\$(Platform)\Release\webrtc.lib</_WebRtcLibrary>
+    <_BuildLocalWebRtc Condition="'$(GreenVitaPatchedWebRtcDll)' == '' And ('$(Platform)' == 'ARM' Or '$(Platform)' == 'x64') And Exists('$(_WebRtcProject)') And Exists('$(_WebRtcLibrary)')">true</_BuildLocalWebRtc>
+    <DisableFastUpToDateCheck Condition="'$(_BuildLocalWebRtc)' == 'true'">true</DisableFastUpToDateCheck>
+    <GreenVitaPatchedWebRtcDll Condition="'$(_BuildLocalWebRtc)' == 'true'">$(_WebRtcSolutionDir)Build\Output\Org.WebRtc\Release\$(Platform)\Org.WebRtc.dll</GreenVitaPatchedWebRtcDll>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)' == 'ARM' And '$(GreenVitaPatchedWebRtcDll)' == ''">
+    <_LocalWebRtcArm>$(MSBuildProjectDirectory)\NativeVideo\WebRTC\ARM\Org.WebRtc.dll</_LocalWebRtcArm>
+    <GreenVitaPatchedWebRtcDll Condition="Exists('$(_LocalWebRtcArm)')">$(_LocalWebRtcArm)</GreenVitaPatchedWebRtcDll>
+  </PropertyGroup>
+  <PropertyGroup Condition="('$(Platform)' == 'ARM' Or '$(Platform)' == 'x64') And '$(GreenVitaPatchedWebRtcDll)' != ''">
+    <DefineConstants>$(DefineConstants);GREENVITA_NATIVE_VIDEO</DefineConstants>
+    <_GreenVitaNativeVideoDll>$(MSBuildProjectDirectory)\NativeVideo\bin\$(Platform)\$(Configuration)\GreenVitaNativeVideo.dll</_GreenVitaNativeVideoDll>
+  </PropertyGroup>
+  <!-- NativeVideo is built with a nested MSBuild task. Its SDK references
+       do not propagate to the app through a ProjectReference. -->
+  <ItemGroup Condition="'$(_GreenVitaNativeVideoDll)' != ''">
+    <SDKReference Include="Microsoft.VCLibs, Version=14.0">
+      <TargetedSDKConfiguration>Retail</TargetedSDKConfiguration>
+    </SDKReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <!-- Debug and Release share the same Release WebRTC binary per architecture. -->
+  <ItemGroup Condition="'$(_BuildLocalWebRtc)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <_WebRtcInput Include="$(_WebRtcLibrary);$(_WebRtcProject);$(GreenVitaWebRtcSourceDir)\windows\projects\msvc\Org.WebRtc.WrapperGlue.Universal\Org.WebRtc.WrapperGlue.vcxproj" />
+    <_WebRtcInput Include="$(GreenVitaWebRtcSourceDir)\xplatform\webrtc\sdk\windows\wrapper\**\*.cpp;$(GreenVitaWebRtcSourceDir)\xplatform\webrtc\sdk\windows\wrapper\**\*.h;$(GreenVitaWebRtcSourceDir)\xplatform\webrtc\sdk\windows\wrapper\**\*.idl" />
+    <_WebRtcInput Include="$(GreenVitaWebRtcSourceDir)\windows\projects\msvc\Org.WebRtc*.Universal\*.cpp;$(GreenVitaWebRtcSourceDir)\windows\projects\msvc\Org.WebRtc*.Universal\*.h;$(GreenVitaWebRtcSourceDir)\windows\projects\msvc\Org.WebRtc*.Universal\*.def" />
+  </ItemGroup>
+  <Target Name="BuildGreenVitaWebRtc" BeforeTargets="ResolveReferences"
+          Inputs="@(_WebRtcInput)" Outputs="$(GreenVitaPatchedWebRtcDll)"
+          Condition="'$(_BuildLocalWebRtc)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="$(_WebRtcProject)" Targets="Build"
+             RemoveProperties="CurrentSolutionConfigurationContents;PlatformTarget;TargetPlatformVersion;TargetPlatformMinVersion;TargetPlatformIdentifier;OutDir;OutputPath;UseDotNetNativeToolchain"
+             Properties="Configuration=Release;Platform=$(Platform);BuildingInsideVisualStudio=false;BuildProjectReferences=true;PlatformToolset=v143;WindowsTargetPlatformVersion=10.0.22621.0;WindowsTargetPlatformMinVersion=10.0.14393.0;SolutionDir=$(_WebRtcSolutionDir);PostBuildEventUseInBuild=false;AppxPackage=false" />
+  </Target>
+  <Target Name="UseGreenVitaNativeVideo" AfterTargets="ResolveReferences"
+          Condition="'$(_GreenVitaNativeVideoDll)' != '' And '$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="NativeVideo\NativeVideo.vcxproj" Targets="Build"
+             RemoveProperties="CurrentSolutionConfigurationContents;PlatformTarget;OutDir;OutputPath"
+             Properties="Configuration=$(Configuration);Platform=$(Platform)" />
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="$(_GreenVitaNativeVideoDll)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="UseGreenVitaWebRtc" AfterTargets="ResolveReferences"
+          Condition="'$(GreenVitaPatchedWebRtcDll)' != '' And '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(GreenVitaPatchedWebRtcDll)')" Text="The patched $(Platform) WebRTC DLL was not found at '$(GreenVitaPatchedWebRtcDll)'." />
+    <Error Condition="$([System.IO.Path]::GetFileName('$(GreenVitaPatchedWebRtcDll)')) != 'Org.webrtc.dll'"
+           Text="GreenVitaPatchedWebRtcDll must point to a file named Org.webrtc.dll." />
+    <ItemGroup>
+      <_OriginalGreenVitaWebRtcDll Include="@(ReferenceCopyLocalPaths)"
+                                   Condition="'%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)' == 'Org.webrtc.dll'" />
+      <ReferenceCopyLocalPaths Remove="@(_OriginalGreenVitaWebRtcDll)" />
+      <ReferenceCopyLocalPaths Include="$(GreenVitaPatchedWebRtcDll)">
+        <DestinationSubDirectory></DestinationSubDirectory>
+      </ReferenceCopyLocalPaths>
+    </ItemGroup>
+  </Target>
+  <Target Name="EnsureSourceAppxManifest" BeforeTargets="_ValidateAppxPackage"
+          DependsOnTargets="_ValidatePresenceOfAppxManifestItems"
+          Condition="'$(AppxPackage)' == 'true' And '@(SourceAppxManifest)' == ''" />
+  <Target Name="PrepareDotNetNativeSdkLibraries" BeforeTargets="ComputeIlcParameters" Condition="'$(DesignTimeBuild)' != 'true' And '$(UseDotNetNativeToolchain)' == 'true' And ('$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Release') And '$(TargetPlatformVersion)' == '10.0.22621.0' And '$(TargetPlatformMinVersion)' == '10.0.14393.0' And ('$(PlatformTarget)' == 'ARM' Or '$(PlatformTarget)' == 'x64')">
+    <PropertyGroup>
+      <_IlcOriginalSdkLibDir>$(WindowsSDK_LibraryPath)\$(PlatformTarget)</_IlcOriginalSdkLibDir>
+      <IlcTargetPlatformSdkLibPath>$(IntermediateOutputPath)DotNetNativeSdkLib</IlcTargetPlatformSdkLibPath>
+      <_IlcLocalSdkLibDir>$(IlcTargetPlatformSdkLibPath)\$(PlatformTarget)</_IlcLocalSdkLibDir>
+    </PropertyGroup>
+    <Error Condition="'$(WindowsSDK_LibraryPath)' == '' Or !Exists('$(_IlcOriginalSdkLibDir)\WindowsApp.lib') Or !Exists('$(_IlcOriginalSdkLibDir)\winsqlite3.lib')" Text="The Windows SDK 22621 import libraries for $(PlatformTarget) were not found at '$(_IlcOriginalSdkLibDir)'." />
+    <MakeDir Directories="$(_IlcLocalSdkLibDir)" />
+    <Copy SourceFiles="$(_IlcOriginalSdkLibDir)\WindowsApp.lib" DestinationFolder="$(_IlcLocalSdkLibDir)" SkipUnchangedFiles="true" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Normalize-IlcImportLibrary.ps1&quot; -SourcePath &quot;$(_IlcOriginalSdkLibDir)\winsqlite3.lib&quot; -DestinationPath &quot;$(_IlcLocalSdkLibDir)\winsqlite3.lib&quot;" />
+    <ItemGroup>
+      <FileWrites Include="$(_IlcLocalSdkLibDir)\WindowsApp.lib;$(_IlcLocalSdkLibDir)\winsqlite3.lib" />
+    </ItemGroup>
+  </Target>
+</Project>

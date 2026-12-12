@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" IgnorableNamespaces="uap mp">
+  <Identity Name="Microsoft.MicrosoftEdge.GreenVitaUWP" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" Version="0.1.10.0" />
+  <mp:PhoneIdentity PhoneProductId="8d9445bc-4a34-49e5-8de2-12da167616b8" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties><DisplayName>GreenVita UWP</DisplayName><PublisherDisplayName>GreenVita</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
+  <Dependencies><TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15035.0" MaxVersionTested="10.0.22621.0"/></Dependencies>
+  <Resources><Resource Language="x-generate"/></Resources>
+  <Applications><Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="GreenVitaUwp.App"><uap:VisualElements DisplayName="XCloud Lumia" Description="Xbox Cloud Gaming client" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" BackgroundColor="#107C10"><uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png"/><uap:SplashScreen Image="Assets\SplashScreen.png"/></uap:VisualElements></Application></Applications>
+  <Capabilities><Capability Name="internetClient"/><Capability Name="privateNetworkClientServer"/></Capabilities>
+</Package>

@@ -1,0 +1,136 @@
+diff --git a/windows/wrapper/impl_org_webRtc_WebRtcFactory.cpp b/windows/wrapper/impl_org_webRtc_WebRtcFactory.cpp
+index d575385..225af96 100644
+--- a/windows/wrapper/impl_org_webRtc_WebRtcFactory.cpp
++++ b/windows/wrapper/impl_org_webRtc_WebRtcFactory.cpp
+@@ -351,8 +351,8 @@ void WrapperImplType::setup() noexcept
+       RTC_FROM_HERE, [audioCapturingEnabled, audioRenderingEnabled]() {
+       webrtc::IAudioDeviceWasapi::CreationProperties props;
+       props.id_ = "";
+-      props.playoutEnabled_ = audioCapturingEnabled;
+-      props.recordingEnabled_ = audioRenderingEnabled;
++      props.playoutEnabled_ = audioRenderingEnabled;
++      props.recordingEnabled_ = audioCapturingEnabled;
+       return rtc::scoped_refptr<::webrtc::AudioDeviceModule>(webrtc::IAudioDeviceWasapi::create(props));
+     });
+   }
+diff --git a/windows/wrapper/impl_webrtc_AudioDeviceWasapi.cpp b/windows/wrapper/impl_webrtc_AudioDeviceWasapi.cpp
+index a6e071b..b85f936 100644
+--- a/windows/wrapper/impl_webrtc_AudioDeviceWasapi.cpp
++++ b/windows/wrapper/impl_webrtc_AudioDeviceWasapi.cpp
+@@ -1,5 +1,9 @@
+ 
+ #ifdef _WIN32
++#include <winsock2.h>
++#include <unknwn.h>
++#include <winrt/Windows.Foundation.h>
++#include <winrt/Windows.Foundation.Collections.h>
+ #include <WinSock2.h>
+ #include <Windows.h>
+ #endif //_WIN32
+@@ -46,6 +50,13 @@
+ #include <zsLib/String.h>
+ #include <zsLib/IMessageQueueThread.h>
+ 
++static volatile LONG gvAudioStage, gvAudioBlocks, gvAudioSignal;
++extern "C" __declspec(dllexport) void __stdcall GreenVitaAudioStats(LONG* stage, LONG* blocks, LONG* signal) {
++  *stage = gvAudioStage;
++  *blocks = gvAudioBlocks;
++  *signal = gvAudioSignal;
++}
++
+ using zsLib::String;
+ using zsLib::Time;
+ using zsLib::Seconds;
+@@ -396,7 +407,7 @@ namespace webrtc
+         AudioClientProperties prop = { 0 };
+         prop.cbSize = sizeof(AudioClientProperties);
+         prop.bIsOffload = 0;
+-        prop.eCategory = AudioCategory_Communications;
++        prop.eCategory = AudioCategory_GameMedia;
+         prop.Options = AUDCLNT_STREAMOPTIONS_NONE;
+         hr = audioClient->SetClientProperties(&prop);
+ 
+@@ -611,6 +622,7 @@ namespace webrtc
+         if (FAILED(hr)) {
+           goto exit;
+         }
++        gvAudioStage = 3;
+         m_AudioDevice->ptrClientOut_ = audioClient;
+       }
+     }
+@@ -778,7 +790,7 @@ namespace webrtc
+       usingInputDeviceIndex_(false),
+       usingOutputDeviceIndex_(false),
+       inputDeviceRole_(AudioDeviceRole::Communications),
+-      outputDeviceRole_(AudioDeviceRole::Communications),
++      outputDeviceRole_(AudioDeviceRole::Default),
+       inputDeviceIndex_(0),
+       outputDeviceIndex_(0),
+       newMicLevel_(0),
+@@ -907,6 +919,8 @@ namespace webrtc
+ 
+     recordingEnabled_ = props.recordingEnabled_;
+     playoutEnabled_ = props.playoutEnabled_;
++    gvAudioStage = playoutEnabled_ ? 1 : 0;
++    gvAudioBlocks = gvAudioSignal = 0;
+ 
+     if (props.delegate_) {
+       defaultSubscription_ = subscriptions_.subscribe(props.delegate_, zsLib::IMessageQueueThread::singletonUsingCurrentGUIThreadsMessageQueue());
+@@ -1106,6 +1120,7 @@ namespace webrtc
+     }
+ 
+     try {
++      gvAudioStage = 2;
+       InitializeAudioDeviceOut(renderDevice_.Id());
+       RTC_LOG(LS_INFO) << "Output audio device activated "
+         << rtc::ToUtf8(renderDevice_.Name().c_str()).c_str();
+@@ -1895,6 +1910,7 @@ namespace webrtc
+     deviceIdStringOut_.clear();
+ 
+     renderDevice_ = ptrRenderCollection_.GetAt(index);
++    if (!renderDevice_) return -1;
+     deviceIdStringOut_ = renderDevice_.Id();
+ 
+     // Get the endpoint device's friendly-name
+@@ -1933,13 +1949,10 @@ namespace webrtc
+     renderDevice_ = nullptr;
+     deviceIdStringOut_.clear();
+ 
+-    if (device == AudioDeviceModule::kDefaultDevice) {
+-      outputDeviceRole_ = AudioDeviceRole::Default;
+-    } else if (device == AudioDeviceModule::kDefaultCommunicationDevice) {
+-      outputDeviceRole_ = AudioDeviceRole::Communications;
+-    }
+-
++    // WebRTC requests the communications endpoint even for receive-only games.
++    outputDeviceRole_ = AudioDeviceRole::Default;
+     renderDevice_ = GetDefaultDevice(DeviceClass::AudioRender, outputDeviceRole_);
++    if (!renderDevice_) return -1;
+     deviceIdStringOut_ = renderDevice_.Id();
+ 
+     // Get the endpoint device's friendly-name
+@@ -3313,6 +3326,7 @@ namespace webrtc
+ 
+       // Start up the rendering audio stream.
+       hr = ptrClientOut_->Start();
++      gvAudioStage = FAILED(hr) ? hr : 4;
+       if (FAILED(hr)) {
+         WEBRTC_TRACE(kTraceError, kTraceAudioDevice, id_,
+           "failed to start rendering client, hr = 0x%08X", hr);
+@@ -3461,6 +3475,8 @@ namespace webrtc
+             time = static_cast<int>(t2.QuadPart - t1.QuadPart);
+             playAcc_ += time;
+ 
++            if (ptrAudioBuffer_ && pData && playBlockSize_ > 0 && (pData[0] || pData[1]))
++              InterlockedIncrement(&gvAudioSignal);
+             DWORD dwFlags(0);
+             hr = ptrRenderClient_->ReleaseBuffer(playBlockSize_, dwFlags);
+             // See http://msdn.microsoft.com/en-us/library/dd316605(VS.85).aspx
+@@ -3471,6 +3487,7 @@ namespace webrtc
+               goto Exit;
+             }
+ 
++            InterlockedIncrement(&gvAudioBlocks);
+             writtenSamples_ += playBlockSize_;
+           }
+ 

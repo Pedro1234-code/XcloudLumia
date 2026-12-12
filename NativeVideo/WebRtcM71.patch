@@ -1,0 +1,124 @@
+diff --git a/third_party/winuwp_h264/H264Decoder/H264Decoder.cc b/third_party/winuwp_h264/H264Decoder/H264Decoder.cc
+index 5d7ea0e..f08c785 100644
+--- a/third_party/winuwp_h264/H264Decoder/H264Decoder.cc
++++ b/third_party/winuwp_h264/H264Decoder/H264Decoder.cc
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include "third_party/winuwp_h264/H264Decoder/H264Decoder.h"
++#include "GreenVitaRtpVideoHook.h"
+ 
+ #include <Windows.h>
+ #include <codecapi.h>
+@@ -114,13 +115,29 @@ int WinUWPH264DecoderImpl::InitDecode(const VideoCodec* codec_settings,
+                 ? absl::optional<UINT32>(codec_settings->height)
+                 : absl::nullopt;
+ 
+-  HRESULT hr = S_OK;
+-  ON_SUCCEEDED(CoInitializeEx(0, COINIT_APARTMENTTHREADED));
+-  ON_SUCCEEDED(MFStartup(MF_VERSION, 0));
++  player_fps_ = codec_settings->maxFramerate;
++  require_keyframe_ = true;
++  if (!owns_com_) {
++    const HRESULT init = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
++    if (FAILED(init) && init != RPC_E_CHANGED_MODE)
++      return WEBRTC_VIDEO_CODEC_ERROR;
++    owns_com_ = SUCCEEDED(init);
++  }
++  if (!owns_mf_) {
++    if (FAILED(MFStartup(MF_VERSION, 0))) return WEBRTC_VIDEO_CODEC_ERROR;
++    owns_mf_ = true;
++  }
++  decoder_.Reset();
++  inited_ = true;
++  return WEBRTC_VIDEO_CODEC_OK;
++}
+ 
++// Reserve the phone's H.264 decoder only when the D3D11 path declines a keyframe.
++int WinUWPH264DecoderImpl::StartPlayerDecoder() {
++  HRESULT hr = S_OK;
+   ON_SUCCEEDED(CoCreateInstance(CLSID_MSH264DecoderMFT, nullptr,
+-                                CLSCTX_INPROC_SERVER, IID_IUnknown,
+-                                (void**)&decoder_));
++                                CLSCTX_INPROC_SERVER,
++                                IID_PPV_ARGS(decoder_.GetAddressOf())));
+ 
+   if (FAILED(hr)) {
+     RTC_LOG(LS_ERROR) << "Init failure: could not create Media Foundation H264 "
+@@ -154,8 +171,8 @@ int WinUWPH264DecoderImpl::InitDecode(const VideoCodec* codec_settings,
+   ComPtr<IMFMediaType> input_media;
+   ON_SUCCEEDED(CreateInputMediaType(
+       input_media.GetAddressOf(), width_, height_,
+-      codec_settings->maxFramerate > 0
+-          ? absl::optional<UINT32>(codec_settings->maxFramerate)
++      player_fps_ > 0
++          ? absl::optional<UINT32>(player_fps_)
+           : absl::nullopt));
+ 
+   if (FAILED(hr)) {
+@@ -199,7 +216,6 @@ int WinUWPH264DecoderImpl::InitDecode(const VideoCodec* codec_settings,
+   ON_SUCCEEDED(
+       decoder_->ProcessMessage(MFT_MESSAGE_NOTIFY_START_OF_STREAM, NULL));
+ 
+-  inited_ = true;
+   return SUCCEEDED(hr) ? WEBRTC_VIDEO_CODEC_OK : WEBRTC_VIDEO_CODEC_ERROR;
+ }
+ 
+@@ -481,6 +497,25 @@ int WinUWPH264DecoderImpl::Decode(const EncodedImage& input_image,
+     return WEBRTC_VIDEO_CODEC_ERR_PARAMETER;
+   }
+ 
++
++  const HRESULT greenVitaResult = GreenVitaSubmitAccessUnit(
++      input_image._buffer, input_image._length, input_image.Timestamp(),
++      input_image._frameType == kVideoFrameKey && input_image._completeFrame,
++      missing_frames);
++  // M71 VideoReceiveStream requests a keyframe on NO_OUTPUT. A frame
++  // accepted by the external renderer advances the RTP dependency chain.
++  if (greenVitaResult == S_OK) return WEBRTC_VIDEO_CODEC_OK;
++  if (greenVitaResult == HRESULT_FROM_WIN32(ERROR_RETRY))
++    return WEBRTC_VIDEO_CODEC_ERROR;
++  if (!decoder_) {
++    if (input_image._frameType != kVideoFrameKey || !input_image._completeFrame)
++      return WEBRTC_VIDEO_CODEC_ERROR;
++    if (StartPlayerDecoder() != WEBRTC_VIDEO_CODEC_OK) {
++      decoder_.Reset();
++      return WEBRTC_VIDEO_CODEC_ERROR;
++    }
++  }
++
+   // Discard until keyframe.
+   if (require_keyframe_) {
+     if (input_image._frameType != kVideoFrameKey ||
+@@ -560,8 +595,14 @@ int WinUWPH264DecoderImpl::Release() {
+     decoder_ = nullptr;
+   }
+ 
+-  MFShutdown();
+-  CoUninitialize();
++  if (owns_mf_) {
++    MFShutdown();
++    owns_mf_ = false;
++  }
++  if (owns_com_) {
++    CoUninitialize();
++    owns_com_ = false;
++  }
+ 
+   return WEBRTC_VIDEO_CODEC_OK;
+ }
+diff --git a/third_party/winuwp_h264/H264Decoder/H264Decoder.h b/third_party/winuwp_h264/H264Decoder/H264Decoder.h
+index d62f2be..6acf919 100644
+--- a/third_party/winuwp_h264/H264Decoder/H264Decoder.h
++++ b/third_party/winuwp_h264/H264Decoder/H264Decoder.h
+@@ -50,6 +50,10 @@ class WinUWPH264DecoderImpl : public H264Decoder {
+   const char* ImplementationName() const override;
+ 
+  private:
++  int StartPlayerDecoder();
++  uint32_t player_fps_ = 0;
++  bool owns_com_ = false;
++  bool owns_mf_ = false;
+   HRESULT FlushFrames(uint32_t timestamp, uint64_t ntp_time_ms);
+   HRESULT EnqueueFrame(const EncodedImage& input_image, bool missing_frames);
+ 
